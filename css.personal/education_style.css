@@ -1,0 +1,184 @@
+/* ------------------- General Reset ------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-image: url('picture.personal/background_3.jpg');
+    background-repeat: no-repeat;  
+    background-size: cover;        
+    color: #f0f0f0;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ------------------- Heading ------------------- */
+h1 {
+    text-align: center;
+    margin: 20px 0;
+    font-size: 2.5rem;
+    color: black;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.6);
+}
+
+/* ------------------- Navigation ------------------- */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 25px;
+    background: rgba(0,0,0,0.6);
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+nav a:hover {
+    background: #00A19C;
+    color: #000;
+    transform: scale(1.05);
+}
+
+/* Content Area */
+.content {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    background: rgba(0,0,0,0.7);
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+/* Headings inside content */
+.content h2, .content h3 {
+    color: #00A19C;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 3px #000;
+    text-align: center;
+}
+
+/* ------------------- Center Text Class ------------------- */
+.center-text {
+    text-align: center;
+}
+
+/* Italic paragraphs */
+.content p em {
+    font-style: italic;
+    color: #ddd;
+}
+
+/* Timeline */
+.timeline {
+    margin: 30px 0;
+}
+
+.timeline ul {
+    list-style: none;
+}
+
+.timeline .edu-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 15px;
+    text-align: left; /* keep left */
+}
+
+.timeline .edu-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid white;
+}
+
+/* Certificates & Co-Curricular */
+.certificates ul, .cocurricular ul {
+    list-style: disc inside;
+    margin-bottom: 15px;
+    text-align: left; /* keep left */
+}
+
+.cert-images, .cocurricular-images, .internship-images {
+    text-align: center;
+}
+
+.cert-images img, .cocurricular-images img, .internship-images img {
+    width: 200px;
+    height: auto;
+    border-radius: 15px;
+    margin: 10px;
+    transition: 0.3s;
+    display: inline-block; /* pastikan img boleh di-center dengan text-align */
+}
+
+/* Internship Section */
+.internship p {
+    margin-bottom: 10px;
+    text-align: left; /* keep left */
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 15px;
+    background: rgba(0,0,0,0.8); 
+    color: #fff;                  
+    font-size: 0.9rem;
+    position: relative;
+    bottom: 0;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.5); 
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    nav {
+        flex-direction: column;
+    }
+    
+    nav a {
+        margin: 8px 0;
+    }
+
+    .timeline .edu-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .timeline .edu-logo {
+        margin-bottom: 10px;
+    }
+
+    .cert-images img, .cocurricular-images img, .internship-images img {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .cert-images img,
+.cocurricular-images img,
+.internship-images img {
+    width: 250px;
+    height: 180px;
+    object-fit: cover;
+    border: 2px solid #FFD700;
+    border-radius: 15px;
+}
+
+.cert-images img:hover,
+.cocurricular-images img:hover,
+.internship-images img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px white;
+}
+}

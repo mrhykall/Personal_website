@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<link rel="stylesheet" href="css.personal/aboutme_css.css">
+	<title>About Me</title>
+
+	<!-- AOS Animation CSS -->
+	<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+	<!-- Typed.js -->
+	<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+	<!-- Vanilla Tilt.js -->
+	<script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.7.2/dist/vanilla-tilt.min.js"></script>
+</head>
+<body>
+
+
+	<style>
+		body
+		{
+			background-image: url(picture.personal/background_3.jpg);
+		}
+	</style>
+
+
+<h1><b>Haikal's Personal Website</b></h1>
+
+<nav>
+	<a href="index.html">Home</a>
+	<a href="about_me.html">About Me</a>
+    <a href="education_html.html">Education</a>
+	<a href="gallery.html">Gallery</a>
+	<a href="contact_me.html">Contact Me</a>
+</nav>
+
+<!--- Typed.js Intro --->
+<div class="typed-intro" data-aos="fade-down">
+    <h2 id="typed"></h2>
+</div>
+
+<!--- Website content here--->
+<div class="content" data-aos="fade-up">
+
+    <h2>About me</h2>
+    <p><em>I am a motivated and enthusiastic student who enjoys learning new things and gaining valuable experiences. I am always looking for opportunities to improve my knowledge, develop new skills, and explore my interests. As an Information Management student, I am particularly interested in technology, information management, and creative ideas. My goal is to continue growing, gain confidence, and prepare myself for a successful future.</em></p>
+
+    <div class="about-container">
+
+        <div class="about-image" data-aos="zoom-in">
+            <img src="picture.personal\profile_pic.jpeg" alt="My photo">
+        </div>
+
+        <div class="about-biodata" data-aos="fade-left">
+            <h3>Biodata</h3>
+            <ul>
+                <li><b>Full Name:</b> Muhammad Amirul Haikal Bin Mohd Ali Hanafiah</li>
+                <li><b>Age:</b> 20</li>
+                <li><b>Gender:</b> Male</li>
+                <li><b>From:</b> Lipis,Pahang</li>
+                <li><b>Education:</b> Diploma in Information Management (UiTM)</li>
+                <li><b>Hobbies:</b> Playing Football</li>
+                <li><b>Skills:</b> Programming, Communication and design</li>
+            </ul>
+        </div>
+    </div>
+
+
+	<!-- Fun Facts -->
+	<div class="fun-facts-section" data-aos="fade-up">
+    	<h3>Fun Facts About Me</h3>
+    	<ul class="fun-facts-list">
+    		<li>I am the second child in my family.</li>
+        	<li>I am a loyal Manchester United supporter.</li>
+        	<li>I love eating home-cooked meals prepared by my mother.</li>
+        	<li>Cristiano Ronaldo is my favourite football player and idol.</li>
+        	<li>I am an active person who enjoys trying different activities.</li>
+        	<li>I love playing football </li>
+    	</ul>
+	</div>
+
+	<p></p>
+	<p><b>"I'm someone who loves to stay active, enjoy every moment, and bring my own energy wherever I go."</b></p>
+
+</div>
+
+<footer class="footer">
+	<p>&copy; 2026 This Website is for personal education purposes only | Muhammad Amirul Haikal Bin Mohd Ali Hanafiah</p>
+</footer>
+
+<!-- JS Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+	// Initialize AOS
+	AOS.init({
+		duration: 1000,
+		once: true
+	});
+
+	// Skill bar animation
+	window.addEventListener('scroll', function() {
+		const skillFills = document.querySelectorAll('.skill-fill');
+		skillFills.forEach(fill => {
+			const rect = fill.getBoundingClientRect();
+			if(rect.top < window.innerHeight) {
+				fill.style.width = fill.getAttribute('data-skill');
+			}
+		});
+	});
+
+	// Vanilla Tilt init (optional, if you have cards to tilt)
+	VanillaTilt.init(document.querySelectorAll(".fun-facts-list li"), {
+		max: 10,
+		speed: 400,
+		scale: 1.02
+	});
+</script>
+
+</body>
+</html>

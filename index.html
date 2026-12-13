@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<link rel="stylesheet" href="css.personal/index.css">
+	<title>Home Page</title>
+
+	<!-- ICONS -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+</head>
+
+<body>
+
+	<style>
+		body
+		{
+			background-image: url(picture.personal/background_3.jpg);
+		}
+	</style>
+
+<!-- LOGO + WEBSITE NAME -->
+<h1><b>Haikal's Personal Website</b></h1>
+
+<!-- NAVIGATION -->
+<nav>
+	<a href="index.html">Home</a>
+	<a href="about_me.html">About Me</a>
+    <a href="education_html.html">Education</a>
+	<a href="gallery.html">Gallery</a>
+	<a href="contact_me.html">Contact Me</a>
+</nav>
+
+<!-- CONTENT -->
+<div class="content">
+	<div class="profile-container">
+		<img src="picture.personal/home_picture3.jpeg" alt="Profile Picture" class="profile-img" onclick="showProfile()">
+		<h3 id="typingText"></h3>
+	</div>
+
+	<h2>This is My Homepage</h2>
+	<p><em>Welcome to my personal space! Here you'll find a bit about me, my interests, and the things I love doing.</em></p>
+
+	<p><b>"I was willing to fix everything, until I realized I was the only one trying."</b></p>
+
+</div>
+
+<!-- IMAGE POPUP -->
+<div id="imgPopup" style="display:none;">
+	<img id="popupImg">
+</div>
+
+<!-- SCROLL TO TOP BUTTON -->
+<button id="topBtn">⬆ Top</button>
+
+<!-- FOOTER -->
+<footer class="footer">
+	<p>&copy; 2026 This Website is for personal education purposes only | Muhammad Amirul Haikal Bin Mohd Ali Hanafiah</p>
+</footer>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+	// 1️⃣ Welcome Message
+	window.onload = function () {
+		alert("Welcome to Haikal's Personal Website! 😊");
+		typingEffect();
+	};
+
+	// 2️⃣ Klik gambar profile (alert + popup)
+	function showProfile() {
+		alert("Hi! I'm Haikal's 👋 Thanks for visiting my personal website!");
+		popup.style.display = "flex";
+		popupImg.src = profileImg.src;
+	}
+
+	// 3️⃣ Hover effect gambar
+	const profileImg = document.querySelector(".profile-img");
+
+	profileImg.addEventListener("mouseover", function () {
+		profileImg.style.transform = "scale(1.1)";
+		profileImg.style.transition = "0.3s";
+	});
+
+	profileImg.addEventListener("mouseout", function () {
+		profileImg.style.transform = "scale(1)";
+	});
+
+	// 4️⃣ Detect scroll
+	window.addEventListener("scroll", function () {
+		console.log("User is scrolling the website");
+	});
+
+	// 6️⃣ Scroll To Top
+	const topBtn = document.getElementById("topBtn");
+
+	window.addEventListener("scroll", function () {
+		if (window.scrollY > 200) {
+			topBtn.style.display = "block";
+		} else {
+			topBtn.style.display = "none";
+		}
+	});
+
+	topBtn.addEventListener("click", function () {
+		window.scrollTo({ top: 0, behavior: "smooth" });
+	});
+
+	// 7️⃣ Typing Effect
+	const text = "Hello, I'm Haikal!";
+	let index = 0;
+
+	function typingEffect() {
+		if (index < text.length) {
+			document.getElementById("typingText").innerHTML += text.charAt(index);
+			index++;
+			setTimeout(typingEffect, 100);
+		}
+	}
+
+	// 8️⃣ Image Popup Close
+	const popup = document.getElementById("imgPopup");
+	const popupImg = document.getElementById("popupImg");
+
+	popup.addEventListener("click", function () {
+		popup.style.display = "none";
+	});
+
+	// 9️⃣ Confirm sebelum buka social media
+	function openSocial(url) {
+		if (confirm("Do you want to open this social media?")) {
+			window.open(url, "_blank");
+		}
+	}
+</script>
+
+</body>
+</html>
